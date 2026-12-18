@@ -4,8 +4,8 @@ backend:
   name: github
   repo: edoustudio/EDOU-Website.
   branch: main
-  # base_url: https://YOUR-OAUTH-WORKER.example.workers.dev
-  # auth_endpoint: auth
+  base_url: https://edou-decap-oauth.edoustudio.workers.dev
+  auth_endpoint: /auth
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
