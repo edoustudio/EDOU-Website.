@@ -51,10 +51,35 @@ collections:
               - {label: "Atlas Y (%)", name: y, widget: number, value_type: int, min: 12, max: 87}
               - {label: "Description", name: description, widget: text}
               - {label: "Additional notes", name: note, widget: text, required: false}
-              - label: "Gallery images"
+              - label: "Gallery images — one image per page"
                 name: images
                 widget: list
                 required: false
-                field: {label: "Image", name: image, widget: image}
+                default: []
+                collapsed: true
+                summary: "{{fields.src}}"
+                hint: "Images show in this order. Drag to reorder; first image is the cover."
+                fields:
+                  - label: "Photograph"
+                    name: src
+                    widget: image
+                    hint: "Upload an image or choose one from the media library."
+                  - label: "Description (accessible text)"
+                    name: alt
+                    widget: string
+                    required: false
+                  - label: "Display in the website gallery"
+                    name: fit
+                    widget: select
+                    default: contain
+                    options:
+                      - {label: "Fit entire image — no cropping (recommended)", value: contain}
+                      - {label: "Crop to fill the frame", value: cover}
+                  - label: "Crop alignment"
+                    name: position
+                    widget: select
+                    default: center
+                    hint: "Only affects Crop to fill. Full-screen viewing always shows the whole image."
+                    options: [center, top, bottom, left, right]
               - {label: "Available for purchase", name: available, widget: boolean, default: false}
               - {label: "Product shop URL", name: shop_url, widget: string, required: false}

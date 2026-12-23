@@ -1562,6 +1562,8 @@ const ATLAS_DIAGRAMS = {
 
     const project = projects[current];
 
+    window.EDOU_Gallery?.closeLightbox();
+
 
     document.getElementById(
       "detail-title"
@@ -1596,56 +1598,13 @@ const ATLAS_DIAGRAMS = {
       String(projects.length).padStart(2, "0");
 
 
-    /* LOAD PROJECT PHOTOGRAPHS */
-
-    detailPhotos.replaceChildren();
-
-    const images = Array.isArray(project.images)
-      ? project.images
-      : [];
-
-    const validImages = images.filter(
-      url => typeof url === "string" && url.trim()
-    );
-
-    if (validImages.length) {
-
-      validImages.forEach((url, index) => {
-
-        const figure = document.createElement("figure");
-
-        figure.className = "detail-photo";
-
-        const image = document.createElement("img");
-
-        image.src = url;
-
-        image.loading =
-          index === 0 ? "eager" : "lazy";
-
-        image.alt =
-          project.title + " image " + (index + 1);
-
-        image.addEventListener(
-          "error",
-          () => {
-            figure.replaceWith(
-              photoPlaceholder(project)
-            );
-          }
-        );
-
-        figure.appendChild(image);
-
-        detailPhotos.appendChild(figure);
-
+    /* EDOU / GALLERY 002: paged viewing and full-size images. */
+    if (window.EDOU_Gallery) {
+      window.EDOU_Gallery.render(detailPhotos, project, {
+        fallback: () => photoPlaceholder(project)
       });
-
     } else {
-
-      detailPhotos.appendChild(
-        photoPlaceholder(project)
-      );
+      detailPhotos.replaceChildren(photoPlaceholder(project));
     }
 
 
@@ -1698,6 +1657,8 @@ const ATLAS_DIAGRAMS = {
   ===================================== */
 
   function showAtlas() {
+
+    window.EDOU_Gallery?.closeLightbox();
 
     detail.hidden = true;
 

@@ -1,0 +1,18 @@
+.edou-cms-preview { padding: 30px; max-width: 900px; margin: auto; background: #f5f5f2; color: #171717; font-family: Arial, Helvetica, sans-serif; min-height: 100vh; box-sizing: border-box; }
+.edou-cms-kicker,.edou-cms-meta,.edou-cms-picker-label { display: block; color: #888; font-size: 10px; letter-spacing: .19em; text-transform: uppercase; }
+.edou-cms-picker-label { margin: 22px 0 25px; }
+.edou-cms-picker { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid #ccc; background: white; color: #222; font-size: 15px; }
+.edou-cms-title { font-size: clamp(32px, 6vw, 70px); margin: 16px 0; letter-spacing: -.06em; line-height: 1; }
+.edou-cms-description { color: #555; line-height: 1.7; font-size: 15px; max-width: 550px; }
+.edou-cms-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(250px, 52vh, 550px); padding: 12px; box-sizing: border-box; margin: 30px 0 12px; background: #e9e9e6; border: 1px solid #ddd; }
+.edou-cms-stage img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.edou-cms-empty { color: #888; font-size: 13px; }
+.edou-cms-expand-note { position: absolute; bottom: 8px; right: 8px; padding: 7px; background: rgba(255,255,255,.93); color: #4b4b4b; font-size: 9px; letter-spacing: .04em; }
+.edou-cms-pagination { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ccc; padding: 12px 0; font-size: 10px; letter-spacing: .12em; }
+.edou-cms-pagination button { background: none; border: none; color: #111; font-weight: bold; padding: 8px; cursor: pointer; }
+.edou-cms-pagination button:disabled { color: #bbb; cursor: default; }
+.edou-cms-thumbnails { display: flex; gap: 7px; overflow-x: auto; padding: 15px 0; }
+.edou-cms-thumb { width: 76px; height: 56px; padding: 2px; flex-shrink: 0; background: #e9e9e6; border: 1px solid #ddd; cursor: pointer; }
+.edou-cms-thumb.selected { border: 2px solid #0066ff; padding: 1px; }
+.edou-cms-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.edou-cms-hint { color: #777; font-size: 11px; line-height: 1.7; }
