@@ -3,13 +3,15 @@
     {
       "shop_url": "",
       "available": true,
-      "slug": "kintsugi-cube",
+      "slug": "kintsugi.d",
       "note": "A continuing EDOU series of sculptures and objects.",
       "diagram": "cube",
       "x": 15,
       "title": "Kintsugi D.",
       "images": [
-        "/images/uploads/screenshot-2026-12-18-161028.png"
+        "/images/uploads/screenshot-2026-12-23-090708.png",
+        "/images/uploads/screenshot-2026-12-23-090434.png",
+        "/images/uploads/screenshot-2026-12-23-090525.png"
       ],
       "y": 24,
       "description": "A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.",
