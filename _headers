@@ -1,0 +1,26 @@
+# EDOU / Cache policy for actively edited site files
+# Images remain on Cloudflare's regular cache; HTML, scripts and project
+# manifests revalidate to prevent an older script reading newer gallery data.
+/
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/script.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/gallery.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/styles.css
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/gallery.css
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/data/projects.json
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/data/site.json
+  Cache-Control: no-cache, max-age=0, must-revalidate
