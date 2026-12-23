@@ -81,5 +81,15 @@ collections:
                     default: center
                     hint: "Only affects Crop to fill. Full-screen viewing always shows the whole image."
                     options: [center, top, bottom, left, right]
+              - label: "Adaptive Gallery Studio — pages, grids and dynamic crops"
+                name: gallery_pages
+                widget: edouGalleryStudio
+                required: false
+                default: []
+                hint: "Open the visual editor to arrange multiple images per page, edit non-destructive crops, add pages and preview the gallery. Use the editor's + UPLOAD button to choose images via Decap's media library. Publish in Decap after closing the studio."
+                media_library:
+                  allow_multiple: true
+                  config:
+                    multiple: true
               - {label: "Available for purchase", name: available, widget: boolean, default: false}
               - {label: "Product shop URL", name: shop_url, widget: string, required: false}
