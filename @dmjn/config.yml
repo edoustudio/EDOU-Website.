@@ -30,66 +30,19 @@ collections:
           - {label: "Atlas caption", name: gallery_caption, widget: text}
   - name: catalog
     label: "Projects & Objects"
+    editor:
+      preview: false
     files:
       - label: "Atlas Project Catalog"
         name: projects
         file: data/projects.json
         format: json
         fields:
-          - label: "Projects (drag to reorder)"
+          - label: "EDOU Content Studio — project text and adaptive photo galleries"
             name: projects
-            widget: list
-            summary: "{{fields.title}} — {{fields.stage}}"
-            fields:
-              - {label: "URL slug", name: slug, widget: string}
-              - {label: "Title", name: title, widget: string}
-              - {label: "Category", name: category, widget: string}
-              - {label: "Stage", name: stage, widget: string}
-              - {label: "Year", name: year, widget: string}
-              - {label: "Diagram", name: diagram, widget: select, options: ["cube", "wallet", "domino", "birdhouse", "modules", "architecture", "abstract", "lamp"]}
-              - {label: "Atlas X (%)", name: x, widget: number, value_type: int, min: 10, max: 90}
-              - {label: "Atlas Y (%)", name: y, widget: number, value_type: int, min: 12, max: 87}
-              - {label: "Description", name: description, widget: text}
-              - {label: "Additional notes", name: note, widget: text, required: false}
-              - label: "Gallery images — one image per page"
-                name: images
-                widget: list
-                required: false
-                default: []
-                collapsed: true
-                summary: "{{fields.src}}"
-                hint: "Images show in this order. Drag to reorder; first image is the cover."
-                fields:
-                  - label: "Photograph"
-                    name: src
-                    widget: image
-                    hint: "Upload an image or choose one from the media library."
-                  - label: "Description (accessible text)"
-                    name: alt
-                    widget: string
-                    required: false
-                  - label: "Display in the website gallery"
-                    name: fit
-                    widget: select
-                    default: contain
-                    options:
-                      - {label: "Fit entire image — no cropping (recommended)", value: contain}
-                      - {label: "Crop to fill the frame", value: cover}
-                  - label: "Crop alignment"
-                    name: position
-                    widget: select
-                    default: center
-                    hint: "Only affects Crop to fill. Full-screen viewing always shows the whole image."
-                    options: [center, top, bottom, left, right]
-              - label: "Adaptive Gallery Studio — pages, grids and dynamic crops"
-                name: gallery_pages
-                widget: edouGalleryStudio
-                required: false
-                default: []
-                hint: "Open the visual editor to arrange multiple images per page, edit non-destructive crops, add pages and preview the gallery. Use the editor's + UPLOAD button to choose images via Decap's media library. Publish in Decap after closing the studio."
-                media_library:
-                  allow_multiple: true
-                  config:
-                    multiple: true
-              - {label: "Available for purchase", name: available, widget: boolean, default: false}
-              - {label: "Product shop URL", name: shop_url, widget: string, required: false}
+            widget: edouContentStudio
+            default: []
+            media_library:
+              allow_multiple: true
+              config:
+                multiple: true
