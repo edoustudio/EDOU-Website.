@@ -1603,6 +1603,13 @@ const ATLAS_DIAGRAMS = {
       window.EDOU_Gallery.render(detailPhotos, project, {
         fallback: () => photoPlaceholder(project)
       });
+    } else if (Array.isArray(project.images) && project.images.length) {
+      // Avoid disguising a missing gallery script as a missing photograph.
+      const warning = document.createElement("p");
+      warning.className = "edou-gallery-warning";
+      warning.textContent =
+        "GALLERY VIEWER NOT LOADED / Refresh the website to load the latest gallery.";
+      detailPhotos.replaceChildren(warning);
     } else {
       detailPhotos.replaceChildren(photoPlaceholder(project));
     }
