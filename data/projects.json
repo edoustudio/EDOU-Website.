@@ -11,19 +11,19 @@
       "images": [
         {
           "src": "/images/uploads/screenshot-2026-12-23-090708.png",
-          "alt": "Kintsugi D. — image 1",
+          "alt": "Kintsugi D. — Sphere",
           "fit": "contain",
           "position": "center"
         },
         {
           "src": "/images/uploads/screenshot-2026-12-23-090434.png",
-          "alt": "Kintsugi D. — image 2",
+          "alt": "Kintsugi D. — Cube",
           "fit": "contain",
           "position": "center"
         },
         {
           "src": "/images/uploads/screenshot-2026-12-23-090525.png",
-          "alt": "Kintsugi D. — image 3",
+          "alt": "Kintsugi D. — Cube 2",
           "fit": "contain",
           "position": "center"
         }
