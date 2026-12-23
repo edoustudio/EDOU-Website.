@@ -9,9 +9,24 @@
       "x": 15,
       "title": "Kintsugi D.",
       "images": [
-        "/images/uploads/screenshot-2026-12-23-090708.png",
-        "/images/uploads/screenshot-2026-12-23-090434.png",
-        "/images/uploads/screenshot-2026-12-23-090525.png"
+        {
+          "src": "/images/uploads/screenshot-2026-12-23-090708.png",
+          "alt": "Kintsugi D. — image 1",
+          "fit": "contain",
+          "position": "center"
+        },
+        {
+          "src": "/images/uploads/screenshot-2026-12-23-090434.png",
+          "alt": "Kintsugi D. — image 2",
+          "fit": "contain",
+          "position": "center"
+        },
+        {
+          "src": "/images/uploads/screenshot-2026-12-23-090525.png",
+          "alt": "Kintsugi D. — image 3",
+          "fit": "contain",
+          "position": "center"
+        }
       ],
       "y": 24,
       "description": "A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.",
