@@ -32,7 +32,51 @@
       "description": "A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.",
       "year": "2024",
       "category": "Sculptural object",
-      "stage": "Realized Series"
+      "stage": "Realized Series",
+      "gallery_pages": [
+        {
+          "id": "gallery-page-kintsugi-d-01",
+          "order": 1,
+          "name": "PAGE 01",
+          "layout": "custom",
+          "gap": 10,
+          "items": [
+            {
+              "id": "gallery-kintsugi-d-01",
+              "order": 1,
+              "x": 1,
+              "y": 1,
+              "cols": 6,
+              "rows": 8,
+              "src": "/images/uploads/screenshot-2026-12-23-090708.png",
+              "alt": "Kintsugi D. — Sphere",
+              "fit": "contain"
+            },
+            {
+              "id": "gallery-kintsugi-d-02",
+              "order": 2,
+              "x": 7,
+              "y": 1,
+              "cols": 6,
+              "rows": 4,
+              "src": "/images/uploads/screenshot-2026-12-23-090434.png",
+              "alt": "Kintsugi D. — Cube",
+              "fit": "contain"
+            },
+            {
+              "id": "gallery-kintsugi-d-03",
+              "order": 3,
+              "x": 7,
+              "y": 5,
+              "cols": 6,
+              "rows": 4,
+              "src": "/images/uploads/screenshot-2026-12-23-090525.png",
+              "alt": "Kintsugi D. — Cube 2",
+              "fit": "contain"
+            }
+          ]
+        }
+      ]
     },
     {
       "shop_url": "",
