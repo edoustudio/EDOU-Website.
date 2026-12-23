@@ -107,9 +107,9 @@
     const prev=viewer.querySelector('.edou-layout-back');const next=viewer.querySelector('.edou-layout-forward');
     const label=viewer.querySelector('.edou-layout-page-label');const tabs=viewer.querySelector('.edou-layout-page-tabs');
     let ro=null;
-    const gallery={title:String(project.title||'Project'),container,pages,index:0,items:pages.flatMap(p=>p.items),fullIndex:0,show(i){
+    const gallery={title:String(project.title||'Project'),container,pages,index:0,items:pages.flatMap(p=>p.items),fullIndex:0,show(i,record=true){
       if(active!==gallery)return;
-      const index=clamp(i,0,pages.length-1);gallery.index=index;
+      const index=clamp(i,0,pages.length-1);const changed=index!==gallery.index;gallery.index=index;
       if(ro){ro.disconnect();ro=null;}
       const data=pages[index];pageStage.replaceChildren();
       const grid=elem('div','edou-layout-grid');grid.style.setProperty('--gap',data.gap+'px');pageStage.appendChild(grid);
@@ -140,8 +140,9 @@
       tabs.replaceChildren();pages.forEach((p,j)=>{
         const tab=elem('button','edou-layout-tab');tab.type='button';tab.textContent=String(j+1).padStart(2,'0');tab.setAttribute('aria-current',String(j===index));tab.addEventListener('click',()=>gallery.show(j));tabs.appendChild(tab);
       });
+      if(record && changed){window.dispatchEvent(new CustomEvent('edou-gallery-page', {detail:{slug:project.slug||'',index}}));}
     }};
-    active=gallery;prev.addEventListener('click',()=>gallery.show(gallery.index-1));next.addEventListener('click',()=>gallery.show(gallery.index+1));gallery.show(0);
+    active=gallery;prev.addEventListener('click',()=>gallery.show(gallery.index-1));next.addEventListener('click',()=>gallery.show(gallery.index+1));gallery.show(0,false);
   }
-  window.EDOU_Gallery={render,closeLightbox:close};
+  window.EDOU_Gallery={render,closeLightbox:close,showPage(index,record=false){if(active)active.show(index,record);}};
 })();
