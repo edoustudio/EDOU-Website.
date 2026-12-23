@@ -186,7 +186,9 @@
           btn.classList.toggle('is-active', j === gallery.index);
           btn.setAttribute('aria-pressed', String(j === gallery.index));
         });
-        buttons[gallery.index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        // Keep the thumbnail strip in view without vertically scrolling the page.
+        const activeThumb = buttons[gallery.index];
+        if (activeThumb) thumbs.scrollLeft = Math.max(0, activeThumb.offsetLeft - thumbs.offsetLeft - (thumbs.clientWidth - activeThumb.clientWidth) / 2);
         updateLightbox();
       }
     };
