@@ -685,12 +685,22 @@ const backButton = document.getElementById(
 );
 
 let phase = "idle";
+// Native browser history: preserve the entry used to arrive at EDOU.
+let edouRestoringRoute = false;
+function edouRecordRoute(hash) {
+  const target = hash || "";
+  if (location.hash === target || edouRestoringRoute) return;
+  try {
+    history.pushState({edouRoute:target||"home"}, "", location.pathname + location.search + target);
+  } catch (error) { /* Browser history may be restricted in previews. */ }
+}
 
 
 function enterWebsite() {
 
   if (phase !== "idle") return;
 
+  edouRecordRoute("#atlas");
   phase = "moving";
 
   resetBuilding();
@@ -806,6 +816,7 @@ backButton.addEventListener(
 
     if (phase !== "open") return;
 
+    edouRecordRoute("");
     phase = "closing";
 
     backButton.disabled = true;
@@ -1371,6 +1382,7 @@ const ATLAS_DIAGRAMS = {
 
     updateSocials();
     renderPoints();
+    applyAtlasLocation();
   }
 
 
@@ -1645,17 +1657,7 @@ const ATLAS_DIAGRAMS = {
       preventScroll: true
     });
 
-    try {
-
-      history.replaceState(
-        null,
-        "",
-        "#atlas/" + encodeURIComponent(
-          project.slug || current
-        )
-      );
-
-    } catch (error) {}
+    edouRecordRoute("#atlas/" + encodeURIComponent(project.slug || current));
   }
 
 
@@ -1674,12 +1676,7 @@ const ATLAS_DIAGRAMS = {
     current = -1;
 
     if (indexScreen.classList.contains("open")) {
-
-      history.replaceState(
-        null,
-        "",
-        "#atlas"
-      );
+      edouRecordRoute("#atlas");
     }
 
     document.querySelector(
@@ -1739,6 +1736,53 @@ const ATLAS_DIAGRAMS = {
     }
   );
 
+
+  /* RESTORE PROJECT / ATLAS / HOME FROM REAL BROWSER BACK & FORWARD */
+  function applyAtlasLocation() {
+    const raw = location.hash.replace(/^#/, "");
+    if (raw !== "atlas" && !raw.startsWith("atlas/")) {
+      window.EDOU_Gallery?.closeLightbox();
+      detail.hidden = true;
+      shell.hidden = false;
+      current = -1;
+      indexScreen.classList.remove("ready","open");
+      indexScreen.inert = true;
+      backButton.disabled = true;
+      dotTravel.classList.remove("play");
+      phase = "idle";
+      rearmIdle();
+      return;
+    }
+    resetBuilding();
+    clearTimeout(idleTimer);
+    indexScreen.inert = false;
+    indexScreen.classList.add("open","ready");
+    backButton.disabled = false;
+    phase = "open";
+    if (raw === "atlas") { showAtlas(); return; }
+    const parts = raw.slice(6).split("/");
+    let slug = "";
+    try { slug = decodeURIComponent(parts[0]); } catch { slug = parts[0]; }
+    const found = projects.findIndex(p => String(p.slug||"")===slug);
+    if (found < 0) {showAtlas();return;}
+    openProject(found);
+    const pageMatch = /^page-(\d+)$/.exec(parts[1]||"");
+    if (pageMatch && window.EDOU_Gallery?.showPage) {
+      window.EDOU_Gallery.showPage(Number(pageMatch[1])-1,false);
+    }
+  }
+  function restoreAtlasFromBrowser() {
+    edouRestoringRoute = true;
+    try { applyAtlasLocation(); } finally { edouRestoringRoute = false; }
+  }
+  window.addEventListener("popstate",restoreAtlasFromBrowser);
+  window.addEventListener("hashchange",restoreAtlasFromBrowser);
+  window.addEventListener("edou-gallery-page",event => {
+    if (edouRestoringRoute || detail.hidden || !event.detail) return;
+    const slug = encodeURIComponent(event.detail.slug || projects[current]?.slug || current);
+    const page = Math.max(0,Number(event.detail.index)||0);
+    edouRecordRoute("#atlas/" + slug + (page ? "/page-" + (page+1) : ""));
+  });
 
   /* INITIALIZE ATLAS */
 

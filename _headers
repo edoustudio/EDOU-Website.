@@ -24,3 +24,12 @@
 
 /data/site.json
   Cache-Control: no-cache, max-age=0, must-revalidate
+
+/gallery-layout.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/gallery-layout.css
+  Cache-Control: no-cache, max-age=0, must-revalidate
+
+/@dmjn/*
+  Cache-Control: no-cache, max-age=0, must-revalidate
