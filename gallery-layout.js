@@ -29,7 +29,8 @@
         const items=(Array.isArray(page.items)?page.items:[]).slice(0,80).map((x,i)=>normalizeItem(x,i,title)).filter(Boolean);
         return{label:`PAGE ${String(index+1).padStart(2,'0')}`,gap:clamp(numeric(page.gap,10),0,32),items};
       });
-      return pages;
+      // Do not hide legacy photos if an editor created only empty draft pages.
+      if(pages.some(p=>p.items.length)) return pages;
     }
     const legacy=Array.isArray(project.images)?project.images:[];
     return legacy.map((im,i)=>({label:`PAGE ${String(i+1).padStart(2,'0')}`,gap:10,items:[normalizeItem({...(typeof im==='string'?{src:im}:im),cols:12,rows:8,x:1,y:1},i,title)].filter(Boolean)}));
