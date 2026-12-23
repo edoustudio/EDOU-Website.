@@ -25,7 +25,7 @@
   const state={assets:seedAssets,pages:embedded?[page1]:[page1,page2],pageIndex:0,selectedId:page1.tiles[0]?.id||null,mode:'edit',device:'desktop',cropOrigin:null,cropId:null,arrangementCycle:0};
   // V8: project metadata and gallery state share the same visual workspace.
   const studioProjects=[
-    {slug:'kintsugi-d',title:'Kintsugi D.',category:'Sculptural object',year:'2024',stage:'Realized Series',description:'A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.',note:'A continuing EDOU series of sculptures and objects.',shop:'',available:true},
+    {slug:'kintsugi-d',diagram:'cube',x:15,y:24,title:'Kintsugi D.',category:'Sculptural object',year:'2024',stage:'Realized Series',description:'A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.',note:'A continuing EDOU series of sculptures and objects.',shop:'',available:true},
     {slug:'metal-wallet',title:'Metal Wallet',category:'Product design',year:'2026',stage:'In development',description:'A folded stainless-steel and leather wallet concept.',note:'',shop:'',available:false},
     {slug:'dominoes',title:'Domino Set',category:'Object / Game',year:'2026',stage:'Concept',description:'An experimental domino set and modular case.',note:'',shop:'',available:false},
     {slug:'birdhouse',title:'Eco Birdhouse',category:'Product / Habitat',year:'2026',stage:'In development',description:'Recycled-paper habitat concept.',note:'',shop:'',available:false},
@@ -84,6 +84,9 @@
         title:p.title, description:p.description, category:p.category,
         year:p.year, stage:p.stage, note:p.note,
         shop_url:p.shop || '', available:!!p.available,
+        diagram:p.diagram||original.diagram||'abstract',
+        x:clamp(Math.round(Number(p.x)||50),10,90),
+        y:clamp(Math.round(Number(p.y)||50),12,87),
         gallery_pages:saved ? serializePages(saved) : (original.gallery_pages || [])
       };
     });
@@ -94,6 +97,7 @@
     originals = JSON.parse(JSON.stringify(msg.projects));
     studioProjects.splice(0,studioProjects.length,
       ...originals.map((p,i)=>({slug:p.slug||`project-${i+1}`,title:p.title||'Untitled Project',
+        diagram:p.diagram||'abstract',x:Number(p.x)||50,y:Number(p.y)||50,
         description:p.description||'',category:p.category||'',year:p.year||'',
         stage:p.stage||'',note:p.note||'',shop:p.shop_url||'',available:!!p.available})));
     activeStudioProject = 0;
@@ -927,6 +931,9 @@
       const e=$('#content-'+key);if(e){if(key==='stage' && p[key] && ![...e.options].some(o=>o.value===p[key])){const o=document.createElement('option');o.value=p[key];o.textContent=p[key];e.appendChild(o);}e.value=p[key]||'';}
     }
     $('#content-available').checked=!!p.available;
+    $('#content-diagram').value=p.diagram||'abstract';
+    $('#content-x').value=String(p.x??50);
+    $('#content-y').value=String(p.y??50);
     updateLiveContent();
   }
   function updateLiveContent(){
@@ -967,7 +974,7 @@
   $('#project-picker').addEventListener('change',e=>loadStudioProject(e.target.value));
   $('#new-project-btn').addEventListener('click',()=>{
     const num=studioProjects.length+1;
-    studioProjects.push({slug:'new-project-'+num,title:'Untitled Project '+num,category:'Design project',year:'2026',stage:'Concept',description:'',note:'',shop:'',available:false});
+    studioProjects.push({slug:'new-project-'+num,diagram:'abstract',x:50,y:50,title:'Untitled Project '+num,category:'Design project',year:'2026',stage:'Concept',description:'',note:'',shop:'',available:false});
     if(unifiedCMS){originals.push({slug:'new-project-'+num,diagram:'abstract',x:50,y:50,images:[]});}
     loadStudioProject(studioProjects.length-1);
     informParent();
@@ -977,6 +984,11 @@
     const e=$('#content-'+key);if(!e)continue;
     e.addEventListener('input',()=>{studioProjects[activeStudioProject][key]=e.value;updateLiveContent();informParent();});
     e.addEventListener('change',()=>{studioProjects[activeStudioProject][key]=e.value;updateLiveContent();if(key==='title')showProjectMetadata();informParent();});
+  }
+  $('#content-diagram').addEventListener('change',e=>{studioProjects[activeStudioProject].diagram=e.target.value;informParent();});
+  for(const [key,min,max] of [['x',10,90],['y',12,87]]){
+    const el=$('#content-'+key);
+    el.addEventListener('change',()=>{const n=Number(el.value);const value=clamp(Number.isFinite(n)?Math.round(n):50,min,max);studioProjects[activeStudioProject][key]=value;el.value=String(value);informParent();});
   }
   $('#content-available').addEventListener('change',e=>{studioProjects[activeStudioProject].available=e.target.checked;updateLiveContent();informParent();});
   // Attach a full project/text export to the existing Export Draft control.
@@ -997,5 +1009,6 @@
     const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='EDOU_content_and_galleries_draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
     toast('ALL PROJECTS DRAFT EXPORTED / No website changes made.');
   });
-  showProjectMetadata();  renderAll();
+  showProjectMetadata();
+  renderAll();
 })();
