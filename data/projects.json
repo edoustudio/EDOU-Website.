@@ -6,33 +6,6 @@
       "slug": "kintsugi-d",
       "note": "A continuing EDOU series of sculptures and objects.",
       "diagram": "cube",
-      "x": 15,
-      "title": "Kintsugi D.",
-      "images": [
-        {
-          "src": "/images/uploads/screenshot-2026-12-23-090708.png",
-          "alt": "Kintsugi D. — Sphere",
-          "fit": "contain",
-          "position": "center"
-        },
-        {
-          "src": "/images/uploads/screenshot-2026-12-23-090434.png",
-          "alt": "Kintsugi D. — Cube",
-          "fit": "contain",
-          "position": "center"
-        },
-        {
-          "src": "/images/uploads/screenshot-2026-12-23-090525.png",
-          "alt": "Kintsugi D. — Cube 2",
-          "fit": "contain",
-          "position": "center"
-        }
-      ],
-      "y": 24,
-      "description": "A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.",
-      "year": "2024",
-      "category": "Sculptural object",
-      "stage": "Realized Series",
       "gallery_pages": [
         {
           "id": "gallery-page-kintsugi-d-01",
@@ -42,41 +15,49 @@
           "gap": 10,
           "items": [
             {
-              "id": "gallery-kintsugi-d-01",
-              "order": 1,
-              "x": 1,
-              "y": 1,
-              "cols": 6,
-              "rows": 8,
               "src": "/images/uploads/screenshot-2026-12-23-090708.png",
               "alt": "Kintsugi D. — Sphere",
-              "fit": "contain"
+              "order": 1,
+              "fit": "contain",
+              "cols": 6,
+              "x": 1,
+              "y": 1,
+              "rows": 8,
+              "id": "gallery-kintsugi-d-01"
             },
             {
-              "id": "gallery-kintsugi-d-02",
-              "order": 2,
-              "x": 7,
-              "y": 1,
-              "cols": 6,
-              "rows": 4,
               "src": "/images/uploads/screenshot-2026-12-23-090434.png",
               "alt": "Kintsugi D. — Cube",
-              "fit": "contain"
+              "order": 2,
+              "fit": "contain",
+              "cols": 6,
+              "x": 7,
+              "y": 1,
+              "rows": 4,
+              "id": "gallery-kintsugi-d-02"
             },
             {
-              "id": "gallery-kintsugi-d-03",
-              "order": 3,
-              "x": 7,
-              "y": 5,
-              "cols": 6,
-              "rows": 4,
               "src": "/images/uploads/screenshot-2026-12-23-090525.png",
               "alt": "Kintsugi D. — Cube 2",
-              "fit": "contain"
+              "order": 3,
+              "fit": "contain",
+              "cols": 6,
+              "x": 7,
+              "y": 5,
+              "rows": 4,
+              "id": "gallery-kintsugi-d-03"
             }
           ]
         }
-      ]
+      ],
+      "x": 15,
+      "title": "Kintsugi D.",
+      "images": [],
+      "y": 24,
+      "description": "A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.",
+      "year": "2024",
+      "category": "Sculptural object",
+      "stage": "Realized Series"
     },
     {
       "shop_url": "",
