@@ -55,6 +55,28 @@
               </label>
             </div>
           </details>
+          <details class="edou-content-details">
+            <summary>02 / ATLAS DIAGRAM & POSITION <span class="edou-chev">⌄</span></summary>
+            <div class="edou-form-grid">
+              <label class="edou-field-label" for="content-diagram">PROJECT DIAGRAM
+                <select class="edou-text-input" id="content-diagram">
+                  <option value="cube">CUBE</option><option value="wallet">WALLET</option>
+                  <option value="domino">DOMINO</option><option value="birdhouse">BIRDHOUSE</option>
+                  <option value="modules">MODULES</option><option value="architecture">ARCHITECTURE</option>
+                  <option value="abstract">ABSTRACT</option><option value="lamp">LAMP</option>
+                </select>
+              </label>
+              <div class="edou-fields-row">
+                <label class="edou-field-label" for="content-x">ATLAS X (%)
+                  <input class="edou-text-input" id="content-x" type="number" min="10" max="90" step="1" value="15">
+                </label>
+                <label class="edou-field-label" for="content-y">ATLAS Y (%)
+                  <input class="edou-text-input" id="content-y" type="number" min="12" max="87" step="1" value="24">
+                </label>
+              </div>
+              <p class="edou-editor-hint">These settings determine the diagram and placement of this project in the Atlas. They do not crop gallery images.</p>
+            </div>
+          </details>
           <div class="edou-editor-hint">CHANGES APPEAR IN THE CENTER PREVIEW AS YOU TYPE. THE GALLERY EDITOR IS PART OF THIS SAME WORKSPACE.</div>
         </section>
         <div class="section-title"><span>02 / GALLERY PAGES</span><button class="mini-action" id="add-page-btn" title="Add a gallery page">+ ADD PAGE</button></div>
