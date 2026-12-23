@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDOU / Adaptive Gallery Studio — Working Prototype</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span class="brand-name">EDOU<span class="brand-slash"> / </span>GALLERY STUDIO</span></div>
+    <span class="topbar-caption">BACK-OF-HOUSE / VISUAL GALLERY COMPOSITION</span>
+    <div class="topbar-right"><div class="history-controls" role="group" aria-label="Undo and redo layout changes"><button id="undo-btn" class="button-secondary history-btn" title="Undo · Ctrl+Z" disabled>↶ UNDO</button><button id="redo-btn" class="button-secondary history-btn" title="Redo · Ctrl+Shift+Z" disabled>↷ REDO</button></div><span class="local-badge"><span class="badge-dot"></span> DECAP CMS / DRAFT EDITOR</span><button class="button-secondary" id="export-btn">EXPORT LAYOUT <span>↗</span></button></div>
+  </header>
+  <div class="app-body">
+    <aside class="sidebar sidebar-left">
+      <div class="side-scroll">
+        <div class="side-head"><div><div class="eyebrow">01 / PROJECT</div><h2>Kintsugi D.</h2></div><div class="project-tag">SCULPTURAL OBJECT</div></div>
+        <div class="section-title"><span>PAGES</span><button class="mini-action" id="add-page-btn" title="Add a gallery page">+ ADD PAGE</button></div>
+        <div id="page-list" class="page-list"></div>
+        <div class="section-title layout-title"><span>PAGE LAYOUT</span><span class="subtle" id="layout-hint">12-COLUMN GRID</span></div>
+        <div class="preset-list" id="preset-list">
+          <button class="preset-btn" data-layout="hero"><span class="preset-graphic hero"><i></i></span><span>HERO</span></button>
+          <button class="preset-btn" data-layout="split"><span class="preset-graphic split"><i></i><i></i></span><span>SPLIT</span></button>
+          <button class="preset-btn" data-layout="editorial"><span class="preset-graphic editorial"><i></i><i></i><i></i></span><span>EDITORIAL</span></button>
+          <button class="preset-btn" data-layout="grid"><span class="preset-graphic four"><i></i><i></i><i></i><i></i></span><span>GRID</span></button>
+          <button class="preset-btn" data-layout="triptych"><span class="preset-graphic triptych"><i></i><i></i><i></i></span><span>TRIPTYCH</span></button>
+        </div>
+        <div class="side-note">Drag the ⠿ handle to place photographs in any grid column or row. Stack images vertically, resize each frame, then use the align tools to tidy the layout. Source photographs are never altered.</div>
+        <div class="section-title"><span>POSITION & ALIGN</span><span class="subtle">SNAP TO 12 COLUMNS</span></div>
+        <div class="align-panel align-panel-v7"><button id="tidy-grid-btn" class="button-secondary">RE-ARRANGE ↻</button></div>
+        <label class="rearrange-check"><input type="checkbox" id="arrange-resize-checkbox"><span><strong>Allow proportional resizing</strong><small>Unchecked: preserve the exact size of each frame. Checked: try new frame sizes without stretching photos.</small></span></label>
+        <div class="arrange-variant-label" id="arrange-variant-label">RE-ARRANGE TO TEST COMPOSITIONS · 06 VARIATIONS</div>
+        <div class="side-note">Align the selected photo with the 5-way icon pad in the Frame Inspector. Align Left/Right/Up/Down snaps to an adjacent image edge or, if none exists, the page edge. UNDO restores the previous arrangement.</div>
+        <div class="section-title"><span>MEDIA LIBRARY</span><button class="mini-action" id="upload-label-btn">+ UPLOAD</button></div>
+        <input type="file" id="file-input" accept="image/*" multiple hidden>
+        <p class="library-help">Click a photograph to add it to this page. If a frame is selected, use <strong>Replace image</strong> in the inspector. Images selected through your CMS media library will appear here. Remove an image from a page using the X on its frame or the inspector; the original remains in the library.</p>
+        <div class="library-grid" id="library-grid"></div>
+      </div>
+      <div class="sidebar-footer">EDOU / STUDIO TOOLS <span>001 — 005</span></div>
+    </aside>
+    <main class="workspace">
+      <div class="workspace-toolbar">
+        <div class="workspace-label"><div class="eyebrow">02 / EDITOR</div><strong>VISUAL COMPOSITION</strong></div><button id="crop-selected-btn" class="toolbar-crop-button" title="Select a photo and edit its crop rectangle">✂ CROP SELECTED PHOTO</button>
+        <div class="toolbar-actions"><div class="toggle-group" role="group" aria-label="Editor mode"><button id="edit-mode-btn" class="toggle active" aria-pressed="true">EDIT</button><button id="preview-mode-btn" class="toggle" aria-pressed="false">PREVIEW</button></div><span class="tool-divider"></span><div class="toggle-group" role="group" aria-label="Preview size"><button id="desktop-btn" class="toggle active" aria-pressed="true">DESKTOP</button><button id="mobile-btn" class="toggle" aria-pressed="false">MOBILE</button></div></div>
+      </div>
+      <div class="workspace-canvas" id="workspace-canvas">
+        <div class="canvas-wrap" id="canvas-wrap">
+          <div class="page-paper" id="page-paper">
+            <div class="page-topline"><span id="page-meta">SCULPTURAL OBJECT / 2024</span><span id="page-mark">EDOU / ATLAS</span></div>
+            <h1>Kintsugi D.</h1><p class="page-description">A geometric sculptural series exploring fracture, repair, and the visual tension between broken and whole.</p>
+            <div class="page-divider"></div>
+            <div class="page-head"><span id="canvas-page-num">PAGE 01</span><span class="page-note">SELECTED WORK / PHOTOGRAPHIC ARCHIVE</span></div>
+            <div class="page-grid" id="page-grid" aria-label="Gallery page layout"></div>
+            <div class="page-undergrid"><button class="dashed-add" id="add-tile-btn">+ ADD IMAGE FRAME</button><span id="canvas-image-count">1 IMAGE ON THIS PAGE</span></div>
+            <div class="page-navigation"><button id="prev-page-btn" class="nav-button">← PREVIOUS PAGE</button><span id="page-counter">01 / 02</span><button id="next-page-btn" class="nav-button">NEXT PAGE →</button></div>
+          </div>
+          <div class="canvas-helper"><span class="blue-square"></span><span id="canvas-helper-text">SELECT AN IMAGE · DRAG ⠿ TO MOVE BETWEEN COLUMNS · RESIZE THE BLUE CORNER · DOUBLE-CLICK TO CROP</span></div>
+        </div>
+      </div>
+    </main>
+    <aside class="sidebar sidebar-right">
+      <div class="side-scroll" id="inspector"></div>
+      <div class="sidebar-footer right-footer"><span id="inspector-status">NON-DESTRUCTIVE EDITING</span><span>EDOU / BOH</span></div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="crop-modal" hidden aria-hidden="true">
+  <div class="crop-dialog" role="dialog" aria-modal="true" aria-label="Crop image editor">
+    <div class="modal-header"><div><div class="eyebrow">EDOU / IMAGE COMPOSITION</div><h2>Crop & Reposition</h2></div><button id="crop-close" class="icon-button" aria-label="Close crop editor">×</button></div>
+    <div class="crop-subheading">DRAG THE BLUE BOX TO REPOSITION. DRAG ITS EDGES OR CORNERS TO RESIZE FREELY. HOLD CTRL + DRAG ON THE BOX TO SCALE PROPORTIONALLY, INCLUDING WHEN AN EDGE IS ALREADY TOUCHING THE PHOTO BORDER. A 1:1 CROP WILL DISPLAY AS A TRUE SQUARE, EVEN IN A WIDER GRID FRAME. THE ORIGINAL PHOTO IS UNTOUCHED.</div>
+    <div class="crop-stage" id="crop-stage">
+      <div class="crop-layout">
+        <section class="crop-source-panel" aria-label="Adjust crop selection on original photograph">
+          <div class="crop-panel-head"><strong>01 / ORIGINAL IMAGE</strong><span>EDGES · CORNERS · CTRL + DRAG</span></div>
+          <div class="crop-source-slot" id="crop-source-slot">
+            <div class="crop-source" id="crop-source">
+              <img id="crop-image" alt="Original image for crop selection" draggable="false">
+              <div class="crop-selection" id="crop-selection" role="group" aria-label="Adjustable crop box">
+                <div class="crop-thirds thirds-v"></div><div class="crop-thirds thirds-h"></div>
+                <span class="crop-corner" data-corner="nw" aria-hidden="true"></span>
+                <span class="crop-corner" data-corner="ne" aria-hidden="true"></span>
+                <span class="crop-corner" data-corner="sw" aria-hidden="true"></span>
+                <span class="crop-corner" data-corner="se" aria-hidden="true"></span>
+                <span class="crop-side" data-side="n" aria-hidden="true"></span>
+                <span class="crop-side" data-side="s" aria-hidden="true"></span>
+                <span class="crop-side" data-side="e" aria-hidden="true"></span>
+                <span class="crop-side" data-side="w" aria-hidden="true"></span>
+                <span class="crop-selection-label">CROP AREA</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="crop-result-panel" aria-label="Live output preview">
+          <div class="crop-panel-head"><strong>02 / PAGE VIEW</strong><span>LIVE PREVIEW</span></div>
+          <div class="crop-preview-window" id="crop-preview-window"><div class="photo-aperture" id="crop-preview-aperture"><img id="crop-preview-image" alt="How the photograph will appear in its gallery frame" draggable="false"></div></div>
+          <p class="crop-result-note" id="crop-result-note">The blue box represents the visible area on the gallery page. Visitors can still click to see the whole photograph.</p>
+        </section>
+      </div>
+    </div>
+    <div class="crop-settings crop-settings-v6">
+      <div class="crop-control"><div class="crop-slider-title"><label for="crop-fit">DISPLAY MODE</label></div><select id="crop-fit"><option value="contain">FIT / FULL IMAGE</option><option value="cover">CROP / SELECT IMAGE AREA</option></select></div>
+      <div class="crop-size-readout" id="crop-size-readout" aria-live="polite">CROP RECTANGLE · 86% W × 86% H</div>
+      <button id="crop-reset" class="button-secondary">RESET CROP BOX</button>
+    </div>
+    <div class="crop-proportions crop-proportions-v6">
+      <div class="crop-proportions-title">CROP ASPECT RATIO / EXACT PROPORTIONS</div>
+      <div class="crop-ratio-presets" role="group" aria-label="Standard aspect ratios">
+        <button type="button" class="button-secondary crop-ratio-preset" data-ratio="1" aria-pressed="false"><span class="ratio-symbol square" aria-hidden="true"></span><strong>1:1</strong><small>SQUARE</small></button>
+        <button type="button" class="button-secondary crop-ratio-preset" data-ratio="1.333333333333" aria-pressed="false"><span class="ratio-symbol classic" aria-hidden="true"></span><strong>4:3</strong><small>CLASSIC</small></button>
+        <button type="button" class="button-secondary crop-ratio-preset" data-ratio="1.777777777778" aria-pressed="false"><span class="ratio-symbol wide" aria-hidden="true"></span><strong>16:9</strong><small>WIDE</small></button>
+        <button type="button" class="button-secondary crop-ratio-preset" data-ratio="0.5625" aria-pressed="false"><span class="ratio-symbol tall" aria-hidden="true"></span><strong>9:16</strong><small>TALL</small></button>
+      </div>
+      <div class="crop-custom-ratio"><span>CUSTOM RATIO</span><input type="number" id="crop-ratio-width" min="1" max="10" step="1" value="4" aria-label="Custom aspect width 1 to 10"><span>:</span><input type="number" id="crop-ratio-height" min="1" max="10" step="1" value="3" aria-label="Custom aspect height 1 to 10"><button class="button-secondary" id="crop-ratio-apply">APPLY</button><small>1–10 EACH</small></div>
+      <div class="crop-ratio-utilities">
+        <button id="crop-match-grid" class="button-primary" title="Set crop box proportions to match the frame on this gallery page">⊞ MATCH CROP TO GRID FRAME</button>
+        <button id="crop-match-frame" class="button-secondary" title="Resize the grid frame to match the crop proportions when grid space is free">↔ MATCH GRID FRAME TO CROP</button>
+        <button id="crop-revert-original" class="button-secondary" title="Show the original photo without cropping">↶ REVERT TO ORIGINAL PHOTO RATIO</button>
+      </div>
+    </div>
+    <div class="crop-proportions-hint">The crop ratio controls the <strong>visible photograph</strong>. Hold <strong>Ctrl + drag</strong> to scale the crop box proportionally. The selection can now expand all the way to the photo border—even when another selection edge is already touching the border. Drag edges normally for independent X/Y resizing.</div>
+    <div class="modal-footer"><span>FULL IMAGE AVAILABLE TO VIEWERS ON CLICK</span><div><button id="crop-cancel" class="button-secondary">CANCEL</button><button id="crop-save" class="button-primary">APPLY CROP</button></div></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="full-modal" hidden aria-hidden="true">
+  <div class="full-screen" role="dialog" aria-modal="true" aria-label="Full original image"><div class="full-top"><span>EDOU / ORIGINAL PHOTOGRAPH — UNCROPPED</span><button id="full-close" class="icon-button" aria-label="Close full image">×</button></div><img id="full-image" alt="Full image"><p id="full-caption"></p></div>
+</div>
+<div class="toast" id="toast" aria-live="polite"></div>
+</body>
+</html>
